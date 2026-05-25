@@ -1,0 +1,105 @@
+{
+  "name": "endpoint-tracer",
+  "displayName": "Endpoint Tracer",
+  "description": "Paste a backend endpoint URL and jump to the NestJS controller (and exact handler) responsible for it. Understands module prefixes, RouterModule route prefixes, combined controller/method paths and path params.",
+  "version": "0.1.0",
+  "publisher": "stewie1520",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stewie1520/endpoint-tracer.git"
+  },
+  "engines": {
+    "vscode": "^1.84.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "nestjs",
+    "endpoint",
+    "controller",
+    "route",
+    "api"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "endpointTracer.trace",
+        "title": "Endpoint Tracer: Find Controller for Endpoint",
+        "category": "Endpoint Tracer",
+        "icon": "$(search)"
+      },
+      {
+        "command": "endpointTracer.reindex",
+        "title": "Endpoint Tracer: Rebuild Route Index",
+        "category": "Endpoint Tracer",
+        "icon": "$(refresh)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "endpointTracer",
+          "title": "Endpoint Tracer",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "endpointTracer": [
+        {
+          "id": "endpointTracer.panel",
+          "name": "Trace Endpoint",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "endpointTracer.reindex",
+          "when": "view == endpointTracer.panel",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Endpoint Tracer",
+      "properties": {
+        "endpointTracer.sourceRoots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "src",
+            "apps/*/src",
+            "libs/*/src",
+            "packages/*/src"
+          ],
+          "markdownDescription": "Glob-ish folders (relative to each workspace folder) scanned for `*.controller.ts` and `*.module.ts`. A trailing `*` segment is expanded one level. The first existing root is used; the rest are fallbacks."
+        },
+        "endpointTracer.maxResults": {
+          "type": "number",
+          "default": 30,
+          "description": "Maximum number of matching routes to show."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "typescript": "^5.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.84.0"
+  }
+}
